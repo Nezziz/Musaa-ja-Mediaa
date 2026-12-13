@@ -1,0 +1,271 @@
+:root {
+  --valkoinen: #ffffff;
+  --tausta-vaalea: #f4f7fb;
+  --sininen-paa: #003580;     /* Suomen lipun sininen */
+  --sininen-korostus: #0052cc;
+  --sininen-vaalea: #e6effa;
+  --teksti-tumma: #1a202c;
+  --teksti-harmaa: #4a5568;
+  --reuna: #dce4ec;
+}
+
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--tausta-vaalea);
+  color: var(--teksti-tumma);
+  padding-bottom: 90px; /* Tilaa alasoittimelle */
+}
+
+.app-container {
+  display: flex;
+  min-height: calc(100vh - 80px);
+}
+
+/* Sivupalkki */
+.sidebar {
+  width: 240px;
+  background-color: var(--valkoinen);
+  border-right: 1px solid var(--reuna);
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--sininen-paa);
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  font-weight: 400;
+  color: var(--sininen-korostus);
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teksti-harmaa);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background-color: var(--sininen-vaalea);
+  color: var(--sininen-paa);
+}
+
+.info-box {
+  margin-top: auto;
+  background-color: var(--sininen-vaalea);
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--sininen-paa);
+  line-height: 1.4;
+}
+
+/* Pääsisältö */
+.main-content {
+  flex: 1;
+  padding: 35px 40px;
+  max-width: 1000px;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--sininen-paa), var(--sininen-korostus));
+  color: var(--valkoinen);
+  padding: 35px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.hero h1 { font-size: 28px; margin-bottom: 8px; }
+.hero p { opacity: 0.9; font-size: 16px; }
+
+/* Kortit */
+.media-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.media-card {
+  background-color: var(--valkoinen);
+  border: 1px solid var(--reuna);
+  border-radius: 10px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.media-card:hover {
+  border-color: var(--sininen-korostus);
+  box-shadow: 0 4px 12px rgba(0, 53, 128, 0.08);
+}
+
+/* Aktiivinen kappale (Järjestelmän tilan näkyvyys) */
+.media-card.aktiivinen {
+  border-left: 5px solid var(--sininen-paa);
+  background-color: var(--sininen-vaalea);
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--sininen-vaalea);
+  color: var(--sininen-paa);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+.video-badge {
+  background-color: var(--sininen-paa);
+  color: var(--valkoinen);
+}
+
+.card-info h3 { font-size: 18px; margin-bottom: 4px; }
+.meta { font-size: 13px; color: var(--teksti-harmaa); }
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.play-btn {
+  background-color: var(--valkoinen);
+  color: var(--sininen-paa);
+  border: 2px solid var(--sininen-paa);
+  padding: 9px 18px;
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.play-btn:hover {
+  background-color: var(--sininen-vaalea);
+}
+
+.buy-btn {
+  background-color: var(--sininen-paa);
+  color: var(--valkoinen);
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.buy-btn:hover {
+  background-color: var(--sininen-korostus);
+}
+
+/* Alareunan soitin */
+.player-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background-color: var(--valkoinen);
+  border-top: 2px solid var(--sininen-paa);
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  z-index: 100;
+}
+
+.now-playing {
+  min-width: 220px;
+}
+
+.status-label {
+  display: block;
+  font-size: 12px;
+  color: var(--teksti-harmaa);
+}
+
+#soiva-nimi {
+  color: var(--sininen-paa);
+  font-size: 15px;
+}
+
+#paa-soitin {
+  flex: 1;
+  max-width: 600px;
+}
+
+/* Video-modaali */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 20, 50, 0.8);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: var(--valkoinen);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;
+  overflow: hidden;
+}
+
+.modal-header {
+  background-color: var(--sininen-paa);
+  color: var(--valkoinen);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--valkoinen);
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#video-soitin {
+  width: 100%;
+  display: block;
+  background: #000;
+}
+
+/* Mobiilinäkymä */
+@media (max-width: 768px) {
+  .app-container { flex-direction: column; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--reuna); }
+  .media-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+  .player-bar { flex-direction: column; height: auto; padding: 12px; }
+}
