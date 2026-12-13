@@ -1,13 +1,91 @@
 <!DOCTYPE html>
-<html>
-  <head> 
-    <link rel=stylesheet" type= text/css" href="styles.css">
-    <title>
-      Musaa ja Mediaa
-    </title>
-  </head>
-  <body>
-    <h1> Tämä on etusivu </h1>
-    <p> tämä on ensimmäinen teksi </p>
-  </body>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artisti – Musiikki & Videot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Vasen navigaatio (Johdonmukaisuus) -->
+    <aside class="sidebar">
+      <div class="logo">ARTISTI <span>STORE</span></div>
+      <nav>
+        <button class="nav-btn active" onclick="suodataSisalto('kaikki', this)">Kaikki julkaisut</button>
+        <button class="nav-btn" onclick="suodataSisalto('musiikki', this)">Musiikki (MP3)</button>
+        <button class="nav-btn" onclick="suodataSisalto('video', this)">Musiikkivideot</button>
+      </nav>
+      <div class="info-box">
+        <p><strong>Ohje:</strong> Kuuntele ilmainen näyte painamalla toistoa. Osta täyspitkä tiedosto sinisestä painikkeesta.</p>
+      </div>
+    </aside>
+
+    <!-- Pääsisältö -->
+    <main class="main-content">
+      <header class="hero">
+        <h1>Virallinen Musiikki- & Videokauppa</h1>
+        <p>Suoraan artistilta – laadukkaat kappaleet ja musiikkivideot omaksesi.</p>
+      </header>
+
+      <section class="media-grid" id="media-lista">
+
+        <!-- KAPPALE 1 (Musiikki) -->
+        <article class="media-card" data-tyyppi="musiikki" id="kortti-1">
+          <div class="card-info">
+            <span class="badge">Musiikki</span>
+            <h3>1. Pohjolan Valo</h3>
+            <p class="meta">Kesto: 3:24 • MP3 / WAV</p>
+          </div>
+          <div class="card-actions">
+            <button class="play-btn" onclick="soitaBiisi('media/biisi1.mp3', '1. Pohjolan Valo', 'kortti-1')">▶ Kuuntele</button>
+            <!-- Vaihda href-kohtaan oma maksulinkkisi (esim. Stripe) -->
+            <a href="https://esimerkki-maksulinkki.fi" target="_blank" rel="noopener" class="buy-btn">Osta 2,90 €</a>
+          </div>
+        </article>
+
+        <!-- VIDEO 1 (Musiikkivideo) -->
+        <article class="media-card" data-tyyppi="video" id="kortti-2">
+          <div class="card-info">
+            <span class="badge video-badge">Musiikkivideo</span>
+            <h3>2. Sininen Hetki (Official Video)</h3>
+            <p class="meta">Full HD 1080p • MP4</p>
+          </div>
+          <div class="card-actions">
+            <button class="play-btn" onclick="avaaVideo('media/video1.mp4', '2. Sininen Hetki (Official Video)')">🎬 Katso video</button>
+            <a href="https://esimerkki-maksulinkki.fi" target="_blank" rel="noopener" class="buy-btn">Osta 4,90 €</a>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Kiinteä alareunan soitinpalkki (Järjestelmän tilan näkyvyys) -->
+  <footer class="player-bar">
+    <div class="now-playing">
+      <span class="status-label">Nyt soi:</span>
+      <strong id="soiva-nimi">Ei valittua kappaletta</strong>
+    </div>
+    <audio id="paa-soitin" controls>
+      Selaimesi ei tue äänisoitinta.
+    </audio>
+  </footer>
+
+  <!-- Videoikkuna / Modaali (Käyttäjän hallinta ja vapaus) -->
+  <div id="video-modal" class="modal" onclick="suljeVideoTaustasta(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="video-otsikko">Musiikkivideo</h3>
+        <button class="close-btn" onclick="suljeVideo()" aria-label="Sulje video">&times;</button>
+      </div>
+      <video id="video-soitin" controls>
+        Selaimesi ei tue videosoitinta.
+      </video>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
